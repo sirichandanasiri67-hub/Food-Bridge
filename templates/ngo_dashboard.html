@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card" style="max-width: 650px;">
+    <h2>{{ lang.title }}</h2>
+    <p style="color:#7f8c8d; margin-bottom:20px;">{{ lang.sub }}</p>
+    
+    <table border="0" style="width:100%; border-collapse:collapse; text-align:left;">
+        <tr style="background:rgba(0,0,0,0.05); font-weight:600;">
+            <th style="padding:10px;">Order ID</th>
+            <th style="padding:10px;">User Log</th>
+            <th style="padding:10px;">Status</th>
+        </tr>
+        {% for req in requests %}
+        <tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px;">#{{ req.id }}</td>
+            <td style="padding:10px;">{{ req.receiver.username }}</td>
+            <td style="padding:10px;"><span style="color:#e67e22; font-weight:600;">{{ req.status|upper }}</span></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

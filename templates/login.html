@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card">
+    <h2>{% if lang_code == 'te' %}లాగిన్ అవ్వండి{% else %}Login Screen{% endif %}</h2>
+    <div style="background:#f1f2f6; padding:6px; border-radius:6px; font-size:13px; margin-bottom:25px; color:#57606f; font-weight:600;">Role: {{ role|upper }}</div>
+
+    {% if error %}<p style="color: #e74c3c; font-size:14px; margin-bottom:15px;">⚠️ {{ error }}</p>{% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>{% if lang_code == 'te' %}యూజర్ నేమ్{% else %}Username{% endif %}</label>
+        <input type="text" name="username" placeholder="Username" required>
+
+        <label>{% if lang_code == 'te' %}పాస్‌వర్డ్{% else %}Password{% endif %}</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+        
+        <button type="submit" class="btn-prime">{% if lang_code == 'te' %}లాగిన్{% else %}Sign In{% endif %}</button>
+    </form>
+</div>
+{% endblock %}

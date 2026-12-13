@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card">
+    <h2>Select Language / భాషను ఎంచుకోండి</h2>
+    <p style="color: #7f8c8d; margin-bottom: 30px; font-size: 15px;">Please pick your dashboard preference</p>
+    <form method="POST" action="">
+        {% csrf_token %}
+        <button type="submit" name="selected_lang" value="en" class="btn-prime" style="background: #34495e; margin-bottom: 15px; box-shadow: none;">English Portal</button>
+        <button type="submit" name="selected_lang" value="te" class="btn-prime">తెలుగు పోర్టల్ (Telugu)</button>
+    </form>
+</div>
+{% endblock %}

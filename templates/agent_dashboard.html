@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<div style="display: flex; flex-direction: column; gap: 30px; width: 100%; max-width: 900px; margin: 0 auto;">
+
+    <div class="glass-card" style="max-width: 100%; padding: 20px;">
+        <h3 style="margin-bottom: 15px; text-align: left; color: #2c3e50;">🗺️ Live Delivery Navigator</h3>
+        <div id="map" style="width: 100%; height: 350px; border-radius: 16px; border: 2px solid rgba(0,0,0,0.05); box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);"></div>
+    </div>
+
+    <div class="glass-card" style="max-width: 100%; padding: 30px;">
+        <h2>{{ lang.title }}</h2>
+        <p style="margin-bottom:20px; color:#57606f; text-align: left; font-size: 14px;">{{ lang.desc }}</p>
+        
+        <table border="0" style="width:100%; border-collapse:collapse; text-align:left;">
+            <tr style="background:rgba(0,0,0,0.04); font-weight:600; font-size: 14px;">
+                <th style="padding:12px;">ID</th>
+                <th style="padding:12px;">Receiver Log</th>
+                <th style="padding:12px;">Action</th>
+            </tr>
+            {% for req in requests %}
+            <tr onclick="focusLocation('{{ req.location_lat }}', '{{ req.location_lng }}', '{{ req.receiver.username }}')" 
+                style="border-bottom:1px solid #eee; cursor: pointer; transition: background 0.2s;" 
+                onmouseover="this.style.background='rgba(46, 204, 113, 0.05)'" 
+                onmouseout="this.style.background='transparent'">
+                <td style="padding:12px; font-weight: 600; color: #2ecc71;">#{{ req.id }}</td>
+                <td style="padding:12px;">
+                    <span style="font-weight: 500;">{{ req.receiver.username }}</span><br>
+                    <span style="font-size:11px; color:#95a5a6;">📍 {{ req.location_lat|slice:":7" }}, {{ req.location_lng|slice:":7" }}</span>
+                </td>
+                <td style="padding:12px;">
+                    <form method="POST" style="margin:0;">
+                        {% csrf_token %}
+                        <input type="hidden" name="req_id" value="{{ req.id }}">
+                        <button type="submit" class="btn-prime" style="padding:8px 15px; font-size:12px; width:auto; margin:0;">
+                            ✓ {{ lang.btn }}
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" style="padding:25px; text-align:center; color:#95a5a6;">{{ lang.empty }}</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+<script>
+    var map = L.map('map').setView([16.5062, 80.6480], 7); 
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    var currentMarker = null;
+
+    function focusLocation(lat, lng, username) {
+        var parsedLat = parseFloat(lat);
+        var parsedLng = parseFloat(lng);
+
+        if (isNaN(parsedLat) || isNaN(parsedLng)) {
+            return;
+        }
+
+        if (currentMarker) {
+            map.removeLayer(currentMarker);
+        }
+        map.flyTo([parsedLat, parsedLng], 15, { animate: true, duration: 1.2 });
+        currentMarker = L.marker([parsedLat, parsedLng]).addTo(map)
+            .bindPopup("<b>Receiver: " + username + "</b><br>Deliver Fresh Food Here.").openPopup();
+    }
+
+    // Fixed the Pipe '|' symbol here for safety
+    {% if requests %}
+        {% with first_req=requests|first %}
+            focusLocation('{{ first_req.location_lat }}', '{{ first_req.location_lng }}', '{{ first_req.receiver.username }}');
+        {% endwith %}
+    {% endif %}
+</script>
+{% endblock %}

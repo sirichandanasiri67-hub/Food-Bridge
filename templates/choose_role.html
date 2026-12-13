@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 25px; width: 100%; max-width: 800px; margin: 0 auto;">
+
+    <div style="background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(241, 196, 15, 0.1)); border: 1px dashed rgba(231, 76, 60, 0.4); padding: 20px; border-radius: 16px; text-align: left; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
+        <h4 style="color: #e74c3c; margin: 0 0 10px 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+            📟 Keypad Mobile IVR Support (కీప్యాడ్ మొబైల్ సేవలు)
+        </h4>
+        <p style="margin: 0 0 8px 0; font-size: 13.5px; color: #2c3e50; line-height: 1.5;">
+            <b>English:</b> No Smartphone? Just dial <strong>+1 (800) 555-FOOD (3663)</strong> from your keypad mobile. Press <b>1</b> for Food Request in Telugu or <b>2</b> for English. Your location will be tracked automatically via cell tower!
+        </p>
+        <p style="margin: 0; font-size: 13.5px; color: #2c3e50; line-height: 1.5;">
+            <b>తెలుగు:</b> స్మార్ట్‌ఫోన్ లేదా ఇంటర్నెట్ లేదా? మీ కీప్యాడ్ ఫోన్ నుండి <strong>+1 (800) 555-FOOD (3663)</strong> కి మిస్డ్ కాల్ లేదా కాల్ చేయండి. తెలుగులో ఫుడ్ కోసం <b>1</b> నొక్కండి. మీ మొబైల్ సిగ్నల్ టవర్ ద్వారా మీ లొకేషన్ ఆటోమేటిక్ గా ఏజెంట్ కి వెళ్ళిపోతుంది!
+        </p>
+    </div>
+
+    <div class="glass-card" style="max-width: 100%; padding: 35px; margin: 0;">
+        <h2 style="font-size: 28px; margin-bottom: 10px;">{{ lang.title }}</h2>
+        <div style="width: 60px; height: 4px; background: #2ecc71; margin: 0 auto 35px auto; border-radius: 2px;"></div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+            
+            <div style="background: rgba(255,255,255,0.5); padding: 30px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 4px 15px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: space-between; min-height: 200px;">
+                <div style="font-size: 40px; margin-bottom: 10px;">🚚</div>
+                <h3 style="font-size: 18px; color: #2c3e50; margin-bottom: 15px;">{{ lang.agent }}</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="/login/agent/" style="color: #3498db; text-decoration: none; font-size: 13px; font-weight: 500;">{{ lang.have_account }} →</a>
+                    <a href="/signup/agent/" style="color: #2ecc71; text-decoration: none; font-size: 13px; font-weight: 500;">{{ lang.create_account }} +</a>
+                </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.5); padding: 30px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 4px 15px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: space-between; min-height: 200px;">
+                <div style="font-size: 40px; margin-bottom: 10px;">🏠</div>
+                <h3 style="font-size: 18px; color: #2c3e50; margin-bottom: 15px;">{{ lang.receiver }}</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="/login/receiver/" style="color: #3498db; text-decoration: none; font-size: 13px; font-weight: 500;">{{ lang.have_account }} →</a>
+                    <a href="/signup/receiver/" style="color: #2ecc71; text-decoration: none; font-size: 13px; font-weight: 500;">{{ lang.create_account }} +</a>
+                </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.5); padding: 30px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 4px 15px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: space-between; min-height: 200px;">
+                <div style="font-size: 40px; margin-bottom: 10px;">🏢</div>
+                <h3 style="font-size: 18px; color: #2c3e50; margin-bottom: 15px;">{{ lang.ngo }}</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="/login/ngo/" style="color: #3498db; text-decoration: none; font-size: 13px; font-weight: 500;">{{ lang.have_account }} →</a>
+                    <a href="/signup/ngo/" style="color: #2ecc71; text-decoration: none; font-size: 13px; font-weight: 500;">{{ lang.create_account }} +</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

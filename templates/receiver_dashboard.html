@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card" style="max-width: 500px;">
+    <h2>{{ lang.title }}</h2>
+    <p style="color: #7f8c8d; margin-bottom: 25px;">{{ lang.sub }}</p>
+
+    {% if success %}<p style="color: #2ecc71; font-weight:600; margin-bottom:15px;">✓ {{ success }}</p>{% endif %}
+
+    <button type="button" onclick="getLocation()" class="btn-prime" style="background:#3498db; margin-bottom:20px; box-shadow:none;">📍 {{ lang.btn_gps }}</button>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Latitude</label>
+        <input type="text" id="lat" name="lat" readonly required>
+
+        <label>Longitude</label>
+        <input type="text" id="lng" name="lng" readonly required>
+        
+        <button type="submit" class="btn-prime">{{ lang.btn_submit }}</button>
+    </form>
+</div>
+<script>
+function getLocation() {
+    if (navigator.geolocation) { navigator.geolocation.getCurrentPosition(p => {
+        document.getElementById("lat").value = p.coords.latitude;
+        document.getElementById("lng").value = p.coords.longitude;
+    }); }
+}
+</script>
+{% endblock %}

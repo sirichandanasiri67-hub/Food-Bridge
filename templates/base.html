@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Bridge - Zero Hunger Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* PREMIUM DYNAMIC GRAPHICS BACKGROUND SETUP */
+        body {
+            color: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            
+            /* Clean Multi-layer Soft Aurora Gradient Design representing fresh food & sunshine vibe */
+            background: radial-gradient(circle at 10% 20%, rgba(46, 204, 113, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 10%, rgba(230, 126, 34, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 80%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                        linear-gradient(135deg, #f5fafd 0%, #eef5f9 100%);
+            background-attachment: fixed;
+        }
+
+        /* Animated Ambient Lights behind the content cards */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(90px);
+            opacity: 0.6;
+            animation: floatGlow 12s infinite alternate ease-in-out;
+        }
+        body::before {
+            background: #2ecc71;
+            top: 15%;
+            left: 10%;
+        }
+        body::after {
+            background: #e67e22;
+            bottom: 15%;
+            right: 10%;
+            animation-delay: -6s;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.2); }
+        }
+
+        /* GLASSMORPHIC TRANSLUCENT NAVIGATION BAR */
+        .navbar {
+            background: rgba(44, 62, 80, 0.9);
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 10;
+        }
+        .navbar h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .navbar h1 span {
+            color: #2ecc71;
+        }
+        .badge {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* MAIN APP CANVAS VIEW LAYOUT */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            z-index: 5;
+        }
+
+        /* PREMIUM FROSTED GLASSMOURPHIC FLOATING CARD SETUP */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            padding: 45px 40px;
+            border-radius: 24px;
+            backdrop-filter: blur(20px) saturate(190%);
+            -webkit-backdrop-filter: blur(20px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04), 
+                        0 1px 3px rgba(0, 0, 0, 0.02);
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(0,0,0,0.1), transparent);
+            margin: 25px 0;
+        }
+
+        /* FORM INPUT LABELS AND TYPOGRAPHY SETTINGS */
+        label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #57606f;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            font-size: 15px;
+            background: rgba(248, 250, 252, 0.8);
+            color: #2c3e50;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: #2ecc71;
+            background: white;
+            outline: none;
+            box-shadow: 0 0 12px rgba(46, 204, 113, 0.25);
+        }
+
+        /* DYNAMIC APP UTILITY HIGH-PERFORMANCE BUTTON STYLES */
+        .btn-prime {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.35);
+            transition: all 0.3s ease;
+        }
+        .btn-prime:hover {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.45);
+        }
+
+        /* TRANSLUCENT CLEAN FOOTER VIEW */
+        .footer {
+            background: rgba(44, 62, 80, 0.95);
+            color: #a4b0be;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h1><span>Food</span> Bridge</h1>
+        <div class="badge">Zero Hunger App</div>
+    </div>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Food Bridge Ecosystem. All Rights Reserved.
+    </div>
+
+</body>
+</html>
